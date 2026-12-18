@@ -68,11 +68,19 @@ export default function Footer() {
               ))}
               <li>
                 <Link
+                  href="/editorial-policy/"
+                  className="text-navy-300 hover:text-white transition-colors"
+                >
+                  Editorial policy
+                </Link>
+              </li>
+              <li>
+                <a
                   href="/sitemap.xml"
                   className="text-navy-300 hover:text-white transition-colors"
                 >
                   Sitemap
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -83,22 +91,22 @@ export default function Footer() {
           <span className="text-navy-400 font-medium">Sister sites</span>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
-              <a href="https://growthmindset.academy" target="_blank" rel="noopener" className="text-navy-300 hover:text-white transition-colors" title="Personal development">
+              <a href="https://growthmindset.academy" target="_blank" rel="noopener nofollow" className="text-navy-300 hover:text-white transition-colors" title="Personal development">
                 Growth Mindset
               </a>
             </li>
             <li>
-              <a href="https://officeproductivityhacks.com" target="_blank" rel="noopener" className="text-navy-300 hover:text-white transition-colors" title="Excel and office tools">
+              <a href="https://officeproductivityhacks.com" target="_blank" rel="noopener nofollow" className="text-navy-300 hover:text-white transition-colors" title="Excel and office tools">
                 Office Productivity Hacks
               </a>
             </li>
             <li>
-              <a href="https://howdoiuse.ai" target="_blank" rel="noopener" className="text-navy-300 hover:text-white transition-colors" title="AI tutorials">
+              <a href="https://howdoiuse.ai" target="_blank" rel="noopener nofollow" className="text-navy-300 hover:text-white transition-colors" title="AI tutorials">
                 How Do I Use AI
               </a>
             </li>
             <li>
-              <a href="https://howtofindajob.org" target="_blank" rel="noopener" className="text-navy-300 hover:text-white transition-colors" title="Job search">
+              <a href="https://howtofindajob.org" target="_blank" rel="noopener nofollow" className="text-navy-300 hover:text-white transition-colors" title="Job search">
                 How To Find A Job
               </a>
             </li>

@@ -4,10 +4,8 @@ import { notFound } from 'next/navigation';
 import { getPublishedGuides, getGuideBySlug, siteConfig } from '@/lib/content';
 import AnimatedSection, { AnimatedDiv } from '@/components/AnimatedSection';
 import SchemaOrg, { BreadcrumbSchema } from '@/components/SchemaOrg';
-import { marked } from 'marked';
+import { renderMarkdown } from '@/lib/render';
 
-// Configure marked for synchronous parsing
-marked.use({ async: false });
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -109,7 +107,7 @@ export default async function GuidePage({ params }: Props) {
       <AnimatedSection className="section-padding bg-white">
         <div className="container-narrow">
           <article className="article-content">
-            <div dangerouslySetInnerHTML={{ __html: marked.parse(guide.content) as string }} />
+            <div dangerouslySetInnerHTML={{ __html: renderMarkdown(guide.content) }} />
           </article>
         </div>
       </AnimatedSection>

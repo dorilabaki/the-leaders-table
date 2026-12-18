@@ -1884,7 +1884,7 @@ If you're a leader thinking about how these capabilities show up when you're hir
     excerpt: "As AI handles more technical work, human-centered leadership becomes your organization's competitive edge. Leaders who treat people as whole humans, not just task-doers, are building the teams that actually outperform.",
     category: "Leadership",
     readTime: "9 min read",
-    publishedAt: "2026-05-19",
+    publishedAt: "2026-05-31",
     content: `
 # Human-Centered Leadership: The Competitive Advantage in 2026
 
@@ -2969,7 +2969,7 @@ When you internalize this, the tension dissolves. You're not choosing between th
     excerpt: "Understanding different leadership approaches helps you adapt your style to any situation. Learn when to be directive, participative, or transformational.",
     category: "Leadership",
     readTime: "6 min read",
-    publishedAt: "2024-12-15",
+    publishedAt: "2026-01-02",
     content: `
 # The 5 Leadership Styles and When to Use Each
 
@@ -3058,7 +3058,7 @@ Leadership is a practice, not a destination. The more intentionally you develop 
     excerpt: "Most feedback fails because it's too vague or too harsh. Learn the framework that makes your feedback actionable and well-received.",
     category: "Communication",
     readTime: "7 min read",
-    publishedAt: "2024-12-10",
+    publishedAt: "2026-01-02",
     content: `
 # How to Give Feedback That Actually Changes Behavior
 
@@ -3151,7 +3151,7 @@ Your team deserves to know where they stand and how they can grow. That's what g
     excerpt: "Remote work requires intentional trust-building. Discover proven strategies for creating psychological safety when you can't be in the same room.",
     category: "Teams",
     readTime: "8 min read",
-    publishedAt: "2024-12-05",
+    publishedAt: "2026-01-02",
     content: `
 # Building Trust in Remote Teams
 
@@ -3267,7 +3267,7 @@ When you can't rely on proximity, you develop better habits. Those habits serve 
     excerpt: "Leaders make hundreds of decisions daily. Learn frameworks to make better choices faster, even under uncertainty.",
     category: "Strategy",
     readTime: "7 min read",
-    publishedAt: "2024-11-28",
+    publishedAt: "2026-01-02",
     content: `
 # The Art of Strategic Decision Making
 
@@ -3367,7 +3367,7 @@ Trust your judgment, gather appropriate input, decide, and commit. You can alway
     excerpt: "Your relationship with your manager shapes your career. Learn how to influence upward effectively while staying authentic.",
     category: "Leadership",
     readTime: "6 min read",
-    publishedAt: "2024-11-20",
+    publishedAt: "2026-01-02",
     content: `
 # Managing Up: How to Lead Your Boss
 
@@ -3668,7 +3668,7 @@ For deeper understanding, explore these resources:
     excerpt: "Global manager engagement dropped from 30% to 27% in 2024, according to Gallup. That 3-point decline costs organizations billions in lost productivity. Here's what the research says about reversing it.",
     category: "Leadership",
     readTime: "8 min read",
-    publishedAt: "2026-03-26",
+    publishedAt: "2026-04-15",
     content: `
 # Why Managers Are Burning Out (And 5 Research-Backed Ways to Fix It)
 
@@ -5041,7 +5041,7 @@ Most managers who try this discover that their team members make better decision
     excerpt: "Psychological safety isn't a nice-to-have culture initiative. It's the core condition that determines whether your team will speak up, admit mistakes, take risks, and ultimately perform at their best. Here's how to build it.",
     category: "Teams",
     readTime: "8 min read",
-    publishedAt: "2026-05-15",
+    publishedAt: "2026-05-31",
     content: `
 # Psychological Safety: The Foundation of High-Performing Teams
 
@@ -5312,7 +5312,7 @@ export const guides = [
     excerpt: "Everything you need to know when stepping into your first management role. From mindset shifts to practical skills.",
     category: "Leadership",
     readTime: "25 min read",
-    publishedAt: "2024-12-01",
+    publishedAt: "2026-01-02",
     content: `
 # The First-Time Manager's Complete Handbook
 
@@ -5610,7 +5610,7 @@ Your team is counting on you to help them succeed. That's a privilege and a resp
     excerpt: "What separates good teams from exceptional ones? Learn the research-backed strategies for creating teams that consistently deliver outstanding results.",
     category: "Teams",
     readTime: "30 min read",
-    publishedAt: "2024-11-15",
+    publishedAt: "2026-01-02",
     content: `
 # Building High-Performance Teams: A Leader's Guide
 

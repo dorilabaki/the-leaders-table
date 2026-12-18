@@ -4,10 +4,8 @@ import { notFound } from 'next/navigation';
 import { getPublishedArticles, getArticleBySlug, siteConfig } from '@/lib/content';
 import AnimatedSection, { AnimatedDiv } from '@/components/AnimatedSection';
 import SchemaOrg, { BreadcrumbSchema } from '@/components/SchemaOrg';
-import { marked } from 'marked';
+import { renderMarkdown } from '@/lib/render';
 
-// Configure marked for synchronous parsing
-marked.use({ async: false });
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -52,8 +50,13 @@ export default async function ArticlePage({ params }: Props) {
   }
 
   const relatedArticles = getPublishedArticles()
-    .filter((a) => a.slug !== slug && a.category === article.category)
-    .slice(0, 2);
+    .filter((a) => a.slug !== slug)
+    .sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category) || b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 3);
+
+  const updatedAt = (article as { updatedAt?: string }).updatedAt;
+  const formatDate = (d: string) =>
+    new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   return (
     <>
@@ -63,9 +66,11 @@ export default async function ArticlePage({ params }: Props) {
           headline: article.title,
           description: article.excerpt,
           datePublished: article.publishedAt,
+          dateModified: updatedAt ?? article.publishedAt,
           author: {
             '@type': 'Organization',
-            name: siteConfig.name,
+            name: `${siteConfig.name} editorial team`,
+            url: `${siteConfig.url}/editorial-policy/`,
           },
           mainEntityOfPage: {
             '@type': 'WebPage',
@@ -101,6 +106,17 @@ export default async function ArticlePage({ params }: Props) {
               {article.title}
             </h1>
             <p className="text-xl text-navy-200">{article.excerpt}</p>
+            <p className="mt-6 text-sm text-navy-300">
+              By <Link href="/editorial-policy/" className="underline underline-offset-2 hover:text-white">{siteConfig.name} editorial team</Link>
+              {' · '}
+              <time dateTime={article.publishedAt}>Published {formatDate(article.publishedAt)}</time>
+              {updatedAt && updatedAt !== article.publishedAt && (
+                <>
+                  {' · '}
+                  <time dateTime={updatedAt}>Updated {formatDate(updatedAt)}</time>
+                </>
+              )}
+            </p>
           </AnimatedDiv>
         </div>
       </section>
@@ -109,7 +125,7 @@ export default async function ArticlePage({ params }: Props) {
       <AnimatedSection className="section-padding bg-white">
         <div className="container-narrow">
           <article className="article-content">
-            <div dangerouslySetInnerHTML={{ __html: marked.parse(article.content) as string }} />
+            <div dangerouslySetInnerHTML={{ __html: renderMarkdown(article.content) }} />
           </article>
         </div>
       </AnimatedSection>
@@ -162,7 +178,7 @@ export default async function ArticlePage({ params }: Props) {
             <h2 className="font-heading text-2xl font-bold text-navy-900 mb-8">
               Related Articles
             </h2>
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid md:grid-cols-3 gap-8">
               {relatedArticles.map((related) => (
                 <Link
                   key={related.slug}
